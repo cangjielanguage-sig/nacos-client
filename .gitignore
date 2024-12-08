@@ -1,0 +1,12 @@
+.git/
+.gitee/
+.vscode/
+.DS_Store
+
+bin/
+build/
+module-resolve.json
+.cjpm-history
+target
+.cache
+cjpm.lock
