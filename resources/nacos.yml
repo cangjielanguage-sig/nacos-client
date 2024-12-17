@@ -1,0 +1,335 @@
+openapi: '3.0.3'
+info:
+  title: nacos
+  version: '1.0'
+servers:
+  - url: http://127.0.0.1:8848/nacos/v2
+paths:
+  /ns/instance:
+    post:
+      tags:
+        - ns
+      summary: 注册一个实例
+      description: 注册一个实例
+      operationId: registerInstance
+      requestBody:
+        description: register ms instance
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InstanceParam'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/InstanceParam'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InstanceParam'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReturnResult'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ReturnResult'
+    delete:
+      tags:
+        - ns
+      summary: 注销一个实例
+      description: 注销一个实例
+      operationId: deregisterInstance
+      requestBody:
+        description: deregister ms instance
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InstanceParam'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/InstanceParam'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InstanceParam'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReturnResult'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ReturnResult'
+    put:
+      tags:
+        - ns
+      summary: 注销一个实例
+      description: 注销一个实例
+      operationId: updateInstance
+      requestBody:
+        description: update ms instance
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InstanceParam'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/InstanceParam'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/InstanceParam'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReturnResult'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ReturnResult'
+    get:
+      tags:
+        - ns
+      summary: Logs user into the system
+      description: ''
+      operationId: getInstance
+      parameters:
+        - name: namespaceId
+          in: query
+          description: namespaceId
+          required: false
+          schema:
+            type: string
+        - name: groupName
+          in: query
+          description: groupName
+          required: false
+          schema:
+            type: string
+        - name: serviceName
+          in: query
+          description: serviceName
+          required: true
+          schema:
+            type: string
+        - name: clusterName
+          in: query
+          description: clusterName
+          required: false
+          schema:
+            type: string
+        - name: ip
+          in: query
+          description: ip
+          required: true
+          schema:
+            type: string
+        - name: port
+          in: query
+          description: port
+          required: false
+          schema:
+            type: integer
+            format: int16
+      responses:
+        '200':
+          description: successful operation
+          headers:
+            X-Rate-Limit:
+              description: calls per hour allowed by the user
+              schema:
+                type: integer
+                format: int32
+            X-Expires-After:
+              description: date in UTC when token expires
+              schema:
+                type: string
+                format: date-time
+          content:
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/InstanceDetail'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstanceDetail'
+  /ns/instance/list:
+    get:
+      tags:
+          - user
+      summary: Logs out current logged in user session
+      description: ''
+      operationId: logoutUser
+      parameters:
+        - name: User-Agent
+          in: header
+          description: ''
+          required: false
+          schema:
+            type: string
+        - name: Client-Version
+          in: header
+          description: Pet id to delete
+          required: false
+          schema:
+            type: string
+        - name: namespaceId
+          in: query
+          description: namespaceId
+          required: false
+          schema:
+            type: string
+        - name: groupName
+          in: query
+          description: groupName
+          required: false
+          schema:
+            type: string
+        - name: serviceName
+          in: query
+          description: serviceName
+          required: true
+          schema:
+            type: string
+        - name: clusterName
+          in: query
+          description: clusterName
+          required: false
+          schema:
+            type: string
+        - name: ip
+          in: query
+          description: ip
+          required: false
+          schema:
+            type: string
+        - name: port
+          in: query
+          description: port
+          required: false
+          schema:
+            type: integer
+            format: int16
+        - name: healthyOnly
+          in: query
+          description: healthyOnly
+          required: false
+          schema:
+            type: boolean
+        - name: app
+          in: query
+          description: app
+          required: false
+          schema:
+            type: integer
+            format: int16
+      responses:
+        default:
+          description: successful operation
+components:
+  schemas:
+    InstanceParam:
+      required:
+        - serviceName
+        - ip
+        - port
+      type: object
+      properties:
+        serviceName:
+          type: string
+          example: "demo.go"
+        ip:
+          type: string
+          example: "127.0.0.1"
+        port:
+          type: integer
+          format: int16
+          example: 8080
+          minimum: 1
+          maximum: 65535
+        namespaceId:
+          type: string
+          example: "public"
+        groupName:
+          type: string
+          example: "DEFAULT_GROUP"
+        clusterName:
+          type: string
+          example: "DEFAULT"
+        healthy:
+          type: boolean
+          example: true
+        weight:
+          type: number
+          format: double
+          example: 1.0
+        enabled:
+          type: boolean
+          example: true
+        ephemeral:
+          type: boolean
+          example: false
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+    InstanceDetail:
+      required:
+        - serviceName
+        - ip
+        - port
+      type: object
+      properties:
+        serviceName:
+          type: string
+          example: "demo.go"
+        ip:
+          type: string
+          example: "127.0.0.1"
+        port:
+          type: integer
+          format: int16
+          example: 8080
+          minimum: 1
+          maximum: 65535
+        namespaceId:
+          type: string
+          example: "public"        
+        clusterName:
+          type: string
+          example: "DEFAULT"
+        healthy:
+          type: boolean
+          example: true
+        weight:
+          type: number
+          format: double
+          example: 1.0        
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+    ReturnResult:
+      required:
+        - code
+        - message
+        - data
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          example: 0
+        message:
+          type: string
+          example: "demo.go"
+        data:
+          type: boolean
+          example: true
+        
+    
