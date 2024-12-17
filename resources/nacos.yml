@@ -18,9 +18,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/InstanceParam'
-          application/xml:
-            schema:
-              $ref: '#/components/schemas/InstanceParam'
           application/x-www-form-urlencoded:
             schema:
               $ref: '#/components/schemas/InstanceParam'
@@ -30,9 +27,6 @@ paths:
           description: OK
           content:
             application/json:
-              schema:
-                $ref: '#/components/schemas/ReturnResult'
-            application/xml:
               schema:
                 $ref: '#/components/schemas/ReturnResult'
     delete:
@@ -47,9 +41,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/InstanceParam'
-          application/xml:
-            schema:
-              $ref: '#/components/schemas/InstanceParam'
           application/x-www-form-urlencoded:
             schema:
               $ref: '#/components/schemas/InstanceParam'
@@ -59,9 +50,6 @@ paths:
           description: OK
           content:
             application/json:
-              schema:
-                $ref: '#/components/schemas/ReturnResult'
-            application/xml:
               schema:
                 $ref: '#/components/schemas/ReturnResult'
     put:
@@ -76,9 +64,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/InstanceParam'
-          application/xml:
-            schema:
-              $ref: '#/components/schemas/InstanceParam'
           application/x-www-form-urlencoded:
             schema:
               $ref: '#/components/schemas/InstanceParam'
@@ -88,9 +73,6 @@ paths:
           description: OK
           content:
             application/json:
-              schema:
-                $ref: '#/components/schemas/ReturnResult'
-            application/xml:
               schema:
                 $ref: '#/components/schemas/ReturnResult'
     get:
@@ -140,28 +122,14 @@ paths:
       responses:
         '200':
           description: successful operation
-          headers:
-            X-Rate-Limit:
-              description: calls per hour allowed by the user
-              schema:
-                type: integer
-                format: int32
-            X-Expires-After:
-              description: date in UTC when token expires
-              schema:
-                type: string
-                format: date-time
           content:
-            application/xml:
-              schema:
-                $ref: '#/components/schemas/InstanceDetail'
             application/json:
               schema:
                 $ref: '#/components/schemas/InstanceDetail'
   /ns/instance/list:
     get:
       tags:
-          - user
+          - ns
       summary: Logs out current logged in user session
       description: ''
       operationId: logoutUser
@@ -229,8 +197,33 @@ paths:
             type: integer
             format: int16
       responses:
-        default:
+        '200':
           description: successful operation
+          content:             
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ServiceList'
+  /ns/health/instance:
+    put:
+      tags:
+        - ns
+      summary: 注册一个实例
+      description: 注册一个实例
+      operationId: updateInstanceHealth
+      requestBody:
+        description: register ms instance
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/HealthData'
+        required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReturnResult'
 components:
   schemas:
     InstanceParam:
@@ -329,6 +322,126 @@ components:
           type: string
           example: "demo.go"
         data:
+          type: string
+          example: "ok"
+    ServiceList:
+      required:
+        - code
+        - message
+        - data
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          example: 0
+        message:
+          type: string
+          example: "demo.go"
+        data:
+          $ref: '#/components/schemas/ServiceData'
+    ServiceData:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "demo.go"
+        groupName:
+          type: string
+          example: "127.0.0.1"
+        clusters:
+          type: string
+          example: "127.0.0.1"
+        cacheMillis:
+          type: integer
+          format: int64
+          example: 8080
+          minimum: 1
+        hosts:
+          type: array
+          items: 
+            $ref: '#/components/schemas/InstanceData'
+        lastRefTime:
+          type: integer
+          example: "DEFAULT"
+        checksum:
+          type: integer
+          example: true
+        allIPs:
+          type: boolean  
+        reachProtectionThreshold:
+          type: boolean
+        valid:
+          type: boolean
+    InstanceData:
+      type: object
+      properties:
+        ip:
+          type: string
+          example: "127.0.0.1"
+        port:
+          type: integer
+          format: int16
+          example: 8080
+          minimum: 1
+          maximum: 65535
+        weight:
+          type: number
+          format: double
+          example: 1.0
+        healthy:
+          type: boolean
+          example: true
+        enabled:
+          type: boolean
+          example: true
+        ephemeral:
+          type: boolean
+          example: false
+        clusterName:
+          type: string
+          example: "DEFAULT"
+        serviceName:
+          type: string
+          example: "demo.go"
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+        instanceHeartBeatTimeOut:
+          type: integer
+          format: int64
+        ipDeleteTimeout:
+          type: integer
+          format: int64
+        instanceHeartBeatInterval:
+          type: integer
+          format: int64
+    HealthData:
+      type: object
+      properties:
+        namespaceId:
+          type: string
+          example: "public"
+        groupName:
+          type: string
+          example: "DEFAULT_GROUP"
+        serviceName:
+          type: string
+          example: "demo.go"
+        clusterName:
+          type: string
+          example: "DEFAULT"
+        ip:
+          type: string
+          example: "127.0.0.1"
+        port:
+          type: integer
+          format: int16
+          example: 8080
+          minimum: 1
+          maximum: 65535        
+        healthy:
           type: boolean
           example: true
         
