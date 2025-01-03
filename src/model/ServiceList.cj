@@ -1,26 +1,23 @@
-package nacos_client.model
+package nacos_sdk.model
 
 import std.collection.*
-import commons_validation.commons.validation.macros.*
-import derive.serify.*
+import serde.*
 
-@JsonSerify
-@BeanValidate
-publc open class ServiceList{
-    
+@JsonSerialize
+public class ServiceList {
+
     /**
-    * code
-    */
-    @Validate[format = "int64"]
+     * code
+     */
     public var code: Int64 = 0
 
     /**
-    * message
-    */
+     * message
+     */
     public var message: String = ""
 
     /**
-    * data
-    */
+     * data
+     */
     public var data: String = ""
 }

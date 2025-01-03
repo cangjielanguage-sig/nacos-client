@@ -1,12 +1,13 @@
-package nacos_client.model
+package nacos_sdk.model
 
 import std.collection.*
-import commons_validation.commons.validation.macros.*
-import derive.serify.*
 
-@JsonSerify
-@BeanValidate
-publc open class ServiceData{
+import serde.*
+
+
+@JsonSerialize
+
+public class ServiceData{
 
     /**
     * name
@@ -26,7 +27,7 @@ publc open class ServiceData{
     /**
     * cacheMillis
     */
-    @Validate[min = 1,  format = "int64"]
+    
     public var cacheMillis: Option<Int64> = None
 
     /**

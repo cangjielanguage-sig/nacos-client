@@ -10,3 +10,4 @@ module-resolve.json
 target
 .cache
 cjpm.lock
+*.macrocall

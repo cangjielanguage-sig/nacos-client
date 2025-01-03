@@ -1,12 +1,13 @@
-package nacos_client.model
+package nacos_sdk.model
 
 import std.collection.*
-import commons_validation.commons.validation.macros.*
-import derive.serify.*
 
-@JsonSerify
-@BeanValidate
-publc open class InstanceDetail{
+import serde.*
+
+
+@JsonSerialize
+
+public class InstanceDetail{
     /**
     * serviceName
     */
@@ -20,7 +21,7 @@ publc open class InstanceDetail{
     /**
     * port
     */
-    @Validate[min = 1, max = 65535, format = "int16"]
+    
     public var port: Int32 = 0
     
     /**
@@ -41,7 +42,7 @@ publc open class InstanceDetail{
     /**
     * weight
     */
-    @Validate[format = "double"]
+    
     public var weight: Option<Float64> = None
 
     /**

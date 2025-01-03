@@ -1,4 +1,4 @@
-package nacos_client.utils
+package nacos_sdk.utils
 
 public class HttpClientException <: Exception {
     private var status: UInt16

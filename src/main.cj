@@ -1,16 +1,16 @@
-package nacos_client
+package nacos_sdk
 
 import net.http.*
 import std.collection.*
-import nacos_client.client.*
-import nacos_client.model.*
+import nacos_sdk.client.*
+import nacos_sdk.model.*
 
 main() {
     let client = ClientBuilder().build()
-    let ns = NS(client,host:"rnd-ng-repo1.huawei.com:8848")
-    let insParam = InstanceParam()
+    let ns = NamingService(client, host: "127.0.0.1:8848")
+    var instParam = InstanceParam()
     instParam.serviceName = "ms1"
-    instParam.ip = ""
+    instParam.ip = "127.0.0.1"
     instParam.port = 8088
     instParam.namespaceId = "public"
     instParam.groupName = "DEFAULT_GROUP"
@@ -19,19 +19,18 @@ main() {
     instParam.weight = 1.0
     instParam.enabled = true
     instParam.ephemeral = false
-    instParam.metadata = HashMap<String,String>([("c1","foo")])
+    instParam.metadata = HashMap<String, String>([("c1", "foo")])
     ns.registerInstance(instParam)
 
-
     // 1. 构建 Server 实例
-    let server = ServerBuilder()
-                        .addr("127.0.0.1")
-                        .port(8080)
-                        .build()
+    let server = ServerBuilder().addr("127.0.0.1").port(8080).build()
     // 2. 注册 HttpRequestHandler
-    server.distributor.register("/index", {httpContext =>
-        httpContext.responseBuilder.body("Hello 仓颉!")
-    })
+    server.distributor.register(
+        "/index",
+        {
+            httpContext => httpContext.responseBuilder.body("Hello 仓颉!")
+        }
+    )
     // 3. 启动服务
     server.serve()
 }

@@ -1,16 +1,17 @@
-package nacos_client.model
+package nacos_sdk.model
 
 import std.collection.*
-import commons_validation.commons.validation.macros.*
-import derive.serify.*
 
-@JsonSerify
-@BeanValidate
-publc open class ReturnResult{
+import serde.*
+
+
+@JsonSerialize
+
+public class ReturnResult{
     /**
     * code
     */
-    @Validate[format = "int64"]
+    
     public var code: Int64 = 0
 
     /**

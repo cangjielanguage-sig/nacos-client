@@ -1,11 +1,9 @@
-package nacos_client.model
+package nacos_sdk.model
 
 import std.collection.*
-import commons_validation.commons.validation.macros.*
-import derive.serify.*
+import serde.*
 
-@JsonSerify
-@BeanValidate
+@JsonSerialize
 public open class HealthData{
     
     /**
@@ -36,7 +34,6 @@ public open class HealthData{
     /**
     * port
     */
-    @Validate[min = 1, max = 65535, format = "int16"]
     public var port: Option<Int32> = None
     
     /**

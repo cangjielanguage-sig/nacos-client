@@ -1,4 +1,4 @@
-package nacos_client.utils
+package nacos_sdk.utils
 
 import std.collection.*
 import encoding.url.*

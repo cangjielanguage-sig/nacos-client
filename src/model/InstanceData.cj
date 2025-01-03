@@ -1,12 +1,13 @@
-package nacos_client.model
+package nacos_sdk.model
 
 import std.collection.*
-import commons_validation.commons.validation.macros.*
-import derive.serify.*
 
-@JsonSerify
-@BeanValidate
-publc open class InstanceData{
+import serde.*
+
+
+@JsonSerialize
+
+public class InstanceData{
 
     /**
     * ip
@@ -16,14 +17,14 @@ publc open class InstanceData{
     /**
     * port
     */
-    @Validate[min = 1, max = 65535, format = "int16"]
+    
     public var port: Option<Int32> = None
     
     /**
     * weight
     */
-    @Validate[format = "double"]
-    public var healthy: Option<Float64> = None
+    
+    public var weight: Option<Float64> = None
     
     /**
     * healthy
@@ -58,18 +59,18 @@ publc open class InstanceData{
     /**
     * instanceHeartBeatTimeOut
     */
-    @Validate[format = "int64"]
+    
     public var instanceHeartBeatTimeOut: Option<Int64> = None
 
     /**
     * ipDeleteTimeout
     */
-    @Validate[format = "int64"]
+    
     public var ipDeleteTimeout: Option<Int64> = None
 
     /**
     * instanceHeartBeatInterval
     */
-    @Validate[format = "int64"]
+    
     public var instanceHeartBeatInterval: Option<Int64> = None
 }

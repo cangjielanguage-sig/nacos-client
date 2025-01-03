@@ -1,100 +1,96 @@
-package nacos_client.model
+package nacos_sdk.model
 
 import std.collection.*
-import commons_validation.commons.validation.macros.*
-import derive.serify.*
-import derive.serialization.*
+import encoding.url.*
+import serde.*
+import serde.utils.*
 
-@JsonSerify
-@BeanValidate
-publc open class InstanceParam{
+@JsonSerialize
+public class InstanceParam {
 
     /**
-    * serviceName
-    */
+     * serviceName
+     */
     public var serviceName: String = ""
 
     /**
-    * ip
-    */
+     * ip
+     */
     public var ip: String = ""
-    
+
     /**
-    * port
-    */
-    @Validate[min = 1, max = 65535, format = "int16"]
+     * port
+     */
     public var port: Int32 = 0
-    
-    /**
-    * namespaceId
-    */
-    public var namespaceId: Option<String> = None
 
     /**
-    * groupName
-    */
-    public var groupName: Option<String> = None
+     * namespaceId
+     */
+    public var namespaceId: Option<String> = "public"
 
     /**
-    * clusterName
-    */
-    public var clusterName: Option<String> = None
+     * groupName
+     */
+    public var groupName: Option<String> = "DEFAULT_GROUP"
 
     /**
-    * healthy
-    */
-    public var healthy: Option<Bool> = None
-    
-    /**
-    * weight
-    */
-    @Validate[format = "double"]
-    public var weight: Option<Float64> = None
+     * clusterName
+     */
+    public var clusterName: Option<String> = "DEFAULT"
 
     /**
-    * enabled
-    */
-    public var enabled: Option<Bool> = None
+     * healthy
+     */
+    public var healthy: Option<Bool> = true
 
     /**
-    * ephemeral
-    */
-    public var ephemeral: Option<Bool> = None
-
+     * weight
+     */
+    public var weight: Option<Float64> = 1.0
 
     /**
-    * metadata
-    */
+     * enabled
+     */
+    public var enabled: Option<Bool> = true
+
+    /**
+     * ephemeral
+     */
+    public var ephemeral: Option<Bool> = false
+
+    /**
+     * metadata
+     */
     public var metadata: Option<HashMap<String, String>> = None
 
-    public func toFormUrlEncoded(): String{
+    public func toFormUrlEncoded(): String {
         var form = Form()
-        form.add("serviceName",serviceName)
-        form.add("ip",ip)
-        form.add("port",port.toString())
-        if (let Some(namespaceId) <- namespaceId){
-            form.add("namespaceId",namespaceId)
+        form.add("serviceName", serviceName)
+        form.add("ip", ip)
+        form.add("port", port.toString())
+        if (let Some(namespaceId) <- namespaceId) {
+            form.add("namespaceId", namespaceId)
         }
-        if (let Some(groupName) <- groupName){
-            form.add("groupName",groupName)
+        if (let Some(groupName) <- groupName) {
+            form.add("groupName", groupName)
         }
-        if (let Some(clusterName) <- clusterName){
-            form.add("clusterName",clusterName)
+        if (let Some(clusterName) <- clusterName) {
+            form.add("clusterName", clusterName)
         }
-        if (let Some(healthy) <- healthy){
-            form.add("healthy",healthy.toString())
+        if (let Some(healthy) <- healthy) {
+            form.add("healthy", healthy.toString())
         }
-        if (let Some(weight) <- weight){
-            form.add("weight",weight.toString())
+        if (let Some(weight) <- weight) {
+            form.add("weight", weight.toString())
         }
-        if (let Some(enabled) <- enabled){
-            form.add("enabled",enabled.toString())
+        if (let Some(enabled) <- enabled) {
+            form.add("enabled", enabled.toString())
         }
-        if (let Some(ephemeral) <- ephemeral){
-            form.add("ephemeral",ephemeral.toString())
+        if (let Some(ephemeral) <- ephemeral) {
+            form.add("ephemeral", ephemeral.toString())
         }
-        if (let Some(metadata) <- metadata){
-            form.add("metadata",jsonSerializeToString<HashMap<String,String>>(metadata))
+        if (let Some(metadata) <- metadata) {
+            form.add("metadata", jsonSerializeToString<HashMap<String, String>>(metadata))
         }
         return form.toEncodeString()
     }
