@@ -4,10 +4,14 @@ import net.http.*
 import std.collection.*
 import nacos_sdk.client.*
 import nacos_sdk.model.*
+import nacos_sdk.config.*
 
 main() {
+    var config = NacosConfig()
+    config.host = "127.0.0.1"
+    config.port = 8848
     let client = ClientBuilder().build()
-    let ns = NamingService(client, host: "127.0.0.1:8848")
+    let ns = NamingService(client, config)
     var instParam = InstanceParam()
     instParam.serviceName = "ms1"
     instParam.ip = "127.0.0.1"
