@@ -6,7 +6,7 @@ import std.io.{StringReader, InputStream}
 import encoding.url.Form
 import encoding.json.*
 import net.http.*
-import serde.utils.*
+import derive.utils.*
 import nacos_sdk.model.*
 import nacos_sdk.utils.*
 import nacos_sdk.config.*

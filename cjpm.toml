@@ -1,7 +1,7 @@
 
 [package]
   cjc-version = "0.53.13"
-  compile-option = ""
+  compile-option = "--debug-macro"
   description = "nothing here"
   link-option = ""
   name = "nacos_sdk"
@@ -11,4 +11,5 @@
   version = "1.0.0"
   package-configuration = {}
 [dependencies]
-  serde = {git = "https://gitcode.com/daqingshu/serde.git"}
+  derive = {git = "https://gitcode.com/daqingshu/serde.git"}
+  # derive = {path = "../serde"}

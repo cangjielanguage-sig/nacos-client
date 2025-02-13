@@ -2,10 +2,10 @@ package nacos_sdk.model
 
 import std.collection.*
 import encoding.url.*
-import serde.*
-import serde.utils.*
+import derive.serify.*
+import derive.utils.*
 
-@JsonSerialize
+@JsonSerify
 public class InstanceParam {
 
     /**

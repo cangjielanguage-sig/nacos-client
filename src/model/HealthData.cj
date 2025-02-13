@@ -1,9 +1,9 @@
 package nacos_sdk.model
 
 import std.collection.*
-import serde.*
+import derive.serify.*
 
-@JsonSerialize
+@JsonSerify
 public open class HealthData{
     
     /**
