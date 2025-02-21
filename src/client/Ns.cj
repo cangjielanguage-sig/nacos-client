@@ -35,7 +35,7 @@ public class NamingService {
      */
     public func getInstance(namespaceId: Option<String>, groupName: Option<String>, serviceName: String,
         clusterName: Option<String>, ip: String, port: Option<Int32>): InstanceDetail {
-        var url = "${scheme}://${_config.host}:${_config.port}/nacos/v2/ns/instance"
+        var url = "/nacos/v2/ns/instance"
 
         var form = Form()
         match (namespaceId) {
@@ -73,7 +73,7 @@ public class NamingService {
      * 注册一个实例
      */
     public func registerInstance(requestBody: InstanceParam): ReturnResult {
-        var url = "${scheme}://${_config.host}:${_config.port}/nacos/v2/ns/instance"
+        var url = "/nacos/v2/ns/instance"
 
         var requestBuilder = HttpRequestBuilder().method("POST").header("Content-Type",
             "application/x-www-form-urlencoded;charset=utf-8").header("Request-Module", "Naming").url(url)
@@ -93,7 +93,7 @@ public class NamingService {
      * 注销一个实例
      */
     public func deregisterInstance(requestBody: InstanceParam): ReturnResult {
-        var url = "${scheme}://${_config.host}:${_config.port}/nacos/v2/ns/instance"
+        var url = "/nacos/v2/ns/instance"
 
         var requestBuilder = HttpRequestBuilder().method("DELETE").url(url)
 
@@ -112,7 +112,7 @@ public class NamingService {
      * 更新一个实例
      */
     public func updateInstance(requestBody: InstanceParam): ReturnResult {
-        var url = "${scheme}://${_config.host}:${_config.port}/nacos/v2/ns/instance"
+        var url = "/nacos/v2/ns/instance"
 
         var requestBuilder = HttpRequestBuilder().method("PUT").url(url)
 
@@ -133,7 +133,7 @@ public class NamingService {
     public func logoutUser(user_Agent: Option<String>, client_Version: Option<String>, namespaceId: Option<String>,
         groupName: Option<String>, serviceName: String, clusterName: Option<String>, ip: Option<String>,
         port: Option<Int32>, healthyOnly: Option<Bool>, app: Option<Int32>): ServiceList {
-        var url = "${scheme}://${_config.host}:${_config.port}/nacos/v2/ns/instance/list"
+        var url = "/nacos/v2/ns/instance/list"
 
         var form = Form()
         match (namespaceId) {
@@ -193,7 +193,7 @@ public class NamingService {
      * 更新实例健康状态
      */
     public func updateInstanceHealth(requestBody: HealthData): ReturnResult {
-        var url = "${scheme}://${_config.host}:${_config.port}/nacos/v2/health/instance"
+        var url = "/nacos/v2/health/instance"
 
         var requestBuilder = HttpRequestBuilder().method("PUT").url(url)
 

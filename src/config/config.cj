@@ -2,7 +2,14 @@ package nacos_sdk.config
 
 import net.tls.*
 
-public class NacosConfig {
+public class ServerConfig {
     public var host: String = "127.0.0.1"
     public var port: UInt16 = 8848
+
+}
+
+public class NacosConfig {
+    public var serverCfg: Array<ServerConfig> = []
+    public var username: String = ""
+    public var password: String = ""
 }
