@@ -1,0 +1,12 @@
+[package]
+  name = "derive"
+  version = "1.0.0"
+  output-type = "static"
+
+  cjc-version = "0.53.13"
+  compile-option = "-Woff unused"
+  description = "nothing here"
+  link-option = ""
+  src-dir = ""
+  target-dir = ""
+  package-configuration = {}

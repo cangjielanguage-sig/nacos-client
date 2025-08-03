@@ -1,0 +1,15 @@
+[package]
+  name = "derivedemo"
+  version = "1.0.0"
+  output-type = "executable"
+
+  cjc-version = "0.53.13"
+  compile-option = "--debug-macro"
+  description = "nothing here"
+  link-option = ""
+  src-dir = ""
+  target-dir = ""
+  package-configuration = {}
+
+[dependencies]
+  derive = {path = ".."}
