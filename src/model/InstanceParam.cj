@@ -1,7 +1,7 @@
 package nacos_sdk.model
 
 import std.collection.*
-import encoding.url.*
+import stdx.encoding.url.*
 import derive.serify.*
 import derive.utils.*
 

@@ -39,7 +39,7 @@
 
   ```cangjie
   import serialization.serialization.{Serializable, DataModelStruct, DataModel, field}
-  import encoding.json.{JsonValue, ToJson}
+  import stdx.encoding.json.{JsonValue, ToJson}
   ```
 
 ### 下一步
@@ -123,7 +123,7 @@ public macro SerAttr(attrs: Tokens, input: Tokens): Tokens
 ```cangjie
 import serde.{DeriveSerializable,SerAttr}
 import serialization.serialization.*
-import encoding.json.*
+import stdx.encoding.json.*
 
 @DeriveSerializable
 struct ProductTag {

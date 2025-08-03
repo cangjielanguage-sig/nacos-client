@@ -1,6 +1,6 @@
 package nacos_sdk.config
 
-import net.tls.*
+import stdx.net.tls.*
 
 public class ServerConfig {
     public var host: String = "127.0.0.1"

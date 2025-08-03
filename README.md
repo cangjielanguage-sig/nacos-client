@@ -6,7 +6,7 @@ nacos的仓颉SDK，当前处于开发中，已经实现服务注册，注销、
 ```cangjie
 package nacos_sdk
 
-import net.http.*
+import stdx.net.http.*
 import std.collection.*
 import nacos_sdk.client.*
 import nacos_sdk.model.*

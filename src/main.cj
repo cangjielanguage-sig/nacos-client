@@ -1,6 +1,6 @@
 package nacos_sdk
 
-import net.http.*
+import stdx.net.http.*
 import std.collection.*
 import nacos_sdk.client.*
 import nacos_sdk.model.*

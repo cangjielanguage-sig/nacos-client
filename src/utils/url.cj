@@ -1,7 +1,7 @@
 package nacos_sdk.utils
 
 import std.collection.*
-import encoding.url.*
+import stdx.encoding.url.*
 
 func GetUrlFormedMap(source: Map<String, String>): String {
 	var form = Form()

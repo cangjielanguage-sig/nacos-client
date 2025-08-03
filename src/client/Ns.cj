@@ -1,11 +1,11 @@
 package nacos_sdk.client
 
 import std.collection.*
-import std.time.Duration
+// import std.time.Duration
 import std.io.{StringReader, InputStream}
-import encoding.url.Form
-import encoding.json.*
-import net.http.*
+import stdx.encoding.url.Form
+import stdx.encoding.json.*
+import stdx.net.http.*
 import derive.utils.*
 import nacos_sdk.model.*
 import nacos_sdk.utils.*
