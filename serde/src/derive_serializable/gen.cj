@@ -1,6 +1,6 @@
 macro package derive.derive_serializable
 
-public import encoding.json.stream.*
+public import stdx.encoding.json.stream.*
 import std.ast.*
 import std.collection.*
 import derive.meta.*

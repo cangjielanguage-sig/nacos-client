@@ -118,7 +118,7 @@ class Container {
 
         for (bodyDecl in bodyDecls) {
             if (bodyDecl is VarDecl) {
-                varDecls.append((bodyDecl as VarDecl).getOrThrow())
+                varDecls.add((bodyDecl as VarDecl).getOrThrow())
             }
         }
         if (decl.isGenericDecl) {
@@ -171,7 +171,7 @@ extend Body {
                 false
             }
             let isPrivateAttr = decl.modifiers.toTokens().toString().contains("private")
-            fields.append(Field(ident, typ, attr, isVar, hasInitializer, isPrivateAttr))
+            fields.add(Field(ident, typ, attr, isVar, hasInitializer, isPrivateAttr))
         }
 
         Fields(fields.toArray())
@@ -187,7 +187,7 @@ func typeFromVarDecl(decl: VarDecl): ?Tokens {
         }
         if (unwrap is PrefixType) {
             let optionType = (unwrap as PrefixType).getOrThrow()
-            let quest = Tokens(Array(Int64(optionType.prefixOps.size) - 1, item: Token(QUEST)))
+            let quest = Tokens(Array(Int64(optionType.prefixOps.size) - 1, repeat: Token(QUEST)))
             quote(std.core.Option<$(quest)$(optionType.baseType.toTokens())>)
         } else {
             unwrap.toTokens()

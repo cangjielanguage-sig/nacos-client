@@ -8,7 +8,7 @@ func nameValuesFromMetaItems(metaItems: Collection<MetaItem>): HashMap<String, S
     let result = HashMap<String, String>()
     for (item in metaItems) {
         match (item) {
-            case NameValue(name, StrLit(val)) => result.put(name, val)
+            case NameValue(name, StrLit(val)) => result.add(name, val)
             case _ => Exception("@SerAttr: unknown attribute or unsupported format: `${item}`")
         }
     }
@@ -118,7 +118,7 @@ class FieldAttr {
             case None => ()
         }
         if (count != nameValues.size) {
-            throw Exception("@SerAttr: `rename` attribute contains unknown names: ${Array(nameValues.keys())}")
+            throw Exception("@SerAttr: `rename` attribute contains unknown names: ${nameValues.keys().toArray()}")
         }
         return (serName, desName)
     }

@@ -83,7 +83,7 @@ func takeAttrs(firstPos: Position, lastPos: Position): Array<(ArrayList<MetaItem
         let offset = idx
         let attr = Array<(ArrayList<MetaItem>, Tokens)>(ATTRS.size - idx) {i => ATTRS[offset + i]}
         ATTRS.clear()
-        ATTRS.appendAll(attr)
+        ATTRS.add(all: attr)
         return attr
     } else {
         return ATTRS.toArray()
@@ -146,7 +146,7 @@ public macro SerAttr(attrs: Tokens, input: Tokens): Tokens {
     setItem("input", input.toString())
     if (input.size > 0) {
         let metaItems = parseMetaItems(attrs)
-        ATTRS.append((metaItems, input))
+        ATTRS.add((metaItems, input))
     }
     input
 }
@@ -321,7 +321,7 @@ func parseMembers(classBody: ArrayList<Decl>): ArrayList<VarDecl> {
     var members = ArrayList<VarDecl>()
     for (decl in classBody) {
         if (decl is VarDecl) {
-            members.append((decl as VarDecl).getOrThrow())
+            members.add((decl as VarDecl).getOrThrow())
         }
     }
     return members
@@ -331,7 +331,7 @@ func filterOutStaticVariable(members: ArrayList<VarDecl>): ArrayList<VarDecl> {
     let noneStaticMembers = ArrayList<VarDecl>()
     for (member in members) {
         if (!checkFieldIsStatic(member)) {
-            noneStaticMembers.append(member)
+            noneStaticMembers.add(member)
         }
     }
     return noneStaticMembers

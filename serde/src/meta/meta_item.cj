@@ -116,7 +116,7 @@ public func parseMetaItems(tokens: Tokens): ArrayList<MetaItem> {
         let token = tokens[idx]
         match (parseLiteral(token)) {
             case Some(lit) =>
-                list.append(Literal(lit))
+                list.add(Literal(lit))
                 idx++
                 continue
             case None => ()
@@ -127,7 +127,7 @@ public func parseMetaItems(tokens: Tokens): ArrayList<MetaItem> {
                 if (stack.size <= 1) {
                     throw Exception("Error: unbalanced RPAREN")
                 }
-                stack.remove(stack.size - 1)
+                stack.remove(at: stack.size - 1)
                 list = stack[stack.size - 1]
             case IDENTIFIER where idx + 1 < size =>
                 let nextToken = tokens[idx + 1]
@@ -140,20 +140,20 @@ public func parseMetaItems(tokens: Tokens): ArrayList<MetaItem> {
                         }
                         match (lit) {
                             case Some(val) =>
-                                list.append(NameValue(token.value, val))
+                                list.add(NameValue(token.value, val))
                                 idx += 2
                             case None => throw Exception("expect an Lit token after ASSIGN token")
                         }
                     case LPAREN =>
                         let newList = ArrayList<MetaItem>()
-                        list.append(List(token.value, newList))
-                        stack.append(newList)
+                        list.add(List(token.value, newList))
+                        stack.add(newList)
                         list = newList
                         idx++
 
-                    case _ => list.append(Word(token.value))
+                    case _ => list.add(Word(token.value))
                 }
-            case IDENTIFIER => list.append(Word(token.value))
+            case IDENTIFIER => list.add(Word(token.value))
             case _ => throw Exception("expect COMMA|IDENTIFIER token, got ${token.kind} token")
         }
 
