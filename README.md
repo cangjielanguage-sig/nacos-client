@@ -13,11 +13,11 @@ import nacos_sdk.model.*
 import nacos_sdk.config.*
 
 main() {
-    var config = ServerConfig()
-    config.host = "127.0.0.1"
-    config.port = 8848
+    var sc = ServerConfig()
+    sc.host = "127.0.0.1"
+    sc.port = 8848
+    let nc = NacosConfig([sc])
     let client = ClientBuilder().build()
-    let nc = NacosConfig()
     let ns = NamingService(client, nc)
     var instParam = InstanceParam()
     instParam.serviceName = "ms1"
