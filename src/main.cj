@@ -11,7 +11,7 @@ main() {
     config.host = "127.0.0.1"
     config.port = 8848
     let client = ClientBuilder().build()
-    let nc = NacosConfig()
+    let nc = NacosConfig([config])
     let ns = NamingService(client, nc)
     var instParam = InstanceParam()
     instParam.serviceName = "ms1"

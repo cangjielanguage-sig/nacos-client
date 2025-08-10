@@ -35,7 +35,7 @@ public class NamingService {
      */
     public func getInstance(namespaceId: Option<String>, groupName: Option<String>, serviceName: String,
         clusterName: Option<String>, ip: String, port: Option<Int32>): InstanceDetail {
-        var url = "/nacos/v2/ns/instance"
+        var url = scheme + "://" + _config.serverCfg[0].toString() + "/nacos/v2/ns/instance"
 
         var form = Form()
         match (namespaceId) {
@@ -73,10 +73,13 @@ public class NamingService {
      * 注册一个实例
      */
     public func registerInstance(requestBody: InstanceParam): ReturnResult {
-        var url = "/nacos/v2/ns/instance"
+        var url = scheme + "://" + _config.serverCfg[0].toString() + "/nacos/v2/ns/instance"
 
-        var requestBuilder = HttpRequestBuilder().method("POST").header("Content-Type",
-            "application/x-www-form-urlencoded;charset=utf-8").header("Request-Module", "Naming").url(url)
+        var requestBuilder = HttpRequestBuilder()
+            .method("POST")
+            .header("Content-Type", "application/x-www-form-urlencoded;charset=utf-8")
+            .header("Request-Module", "Naming")
+            .url(url)
         let body = requestBody.toFormUrlEncoded()
         requestBuilder.body(body)
 
